@@ -1,0 +1,4160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-glass="medium">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="ArmCalc - Smart Calendar & Date Management Platform">
+    <title>ArmCalc</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQXJtQ2FsYyIsInNob3J0X25hbWUiOiJBcm1DYWxjIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZjE3MmEiLCJ0aGVtZV9jb2xvciI6IiM2MzY2ZjEiLCJpY29ucyI6W119">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-tertiary: #e2e8f0;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-card-solid: #ffffff;
+            --bg-nav: rgba(255, 255, 255, 0.85);
+            --bg-modal: rgba(255, 255, 255, 0.95);
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #94a3b8;
+            --text-inverse: #ffffff;
+
+            --border: rgba(148, 163, 184, 0.2);
+            --border-strong: rgba(148, 163, 184, 0.4);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+            --glass-blur: 16px;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.3);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            --font: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+            --nav-height: 72px;
+            --header-height: 64px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-solid: #1e293b;
+            --bg-nav: rgba(15, 23, 42, 0.9);
+            --bg-modal: rgba(30, 41, 59, 0.95);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #64748b;
+
+            --border: rgba(148, 163, 184, 0.1);
+            --border-strong: rgba(148, 163, 184, 0.2);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+            --glass-blur: 20px;
+            --glass-bg: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(148, 163, 184, 0.1);
+        }
+
+        [data-glass="low"] {
+            --glass-blur: 8px;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+        }
+        [data-glass="low"][data-theme="dark"] {
+            --glass-bg: rgba(30, 41, 59, 0.4);
+        }
+
+        [data-glass="high"] {
+            --glass-blur: 32px;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+        [data-glass="high"][data-theme="dark"] {
+            --glass-bg: rgba(30, 41, 59, 0.8);
+        }
+
+        [data-lang="en"] {
+            direction: ltr;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        *::-webkit-scrollbar {
+            width: 6px;
+        }
+        *::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        *::-webkit-scrollbar-thumb {
+            background: var(--text-tertiary);
+            border-radius: 3px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            transition: background var(--transition), color var(--transition);
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        [data-theme="dark"] body::before {
+            background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 50%);
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: var(--bg-nav);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            transition: all var(--transition);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .header-logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            font-size: 18px;
+        }
+
+        .header-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .header-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .app-main {
+            padding-top: var(--header-height);
+            padding-bottom: calc(var(--nav-height) + 20px);
+            min-height: 100vh;
+            min-height: 100dvh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: pageIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+
+        .glass-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .glass-card.static:hover {
+            transform: none;
+        }
+
+        /* ===== BOTTOM NAVIGATION ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: var(--bg-nav);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 8px;
+            padding-bottom: env(safe-area-inset-bottom, 0);
+            z-index: 1000;
+            transition: all var(--transition);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: var(--text-tertiary);
+            transition: all var(--transition-fast);
+            border-radius: var(--radius-md);
+            position: relative;
+            font-family: var(--font);
+            min-width: 56px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 0 0 3px 3px;
+        }
+
+        .nav-item-icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .nav-item-label {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .nav-item:active {
+            transform: scale(0.9);
+        }
+
+        /* ===== HOME PAGE ===== */
+        .home-hero {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .home-date-main {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .home-date-sub {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .home-weekday {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .live-clock {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .home-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .widget-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .widget-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .widget-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .mini-calendar {
+            width: 100%;
+        }
+
+        .mini-cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .mini-cal-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .mini-cal-nav {
+            display: flex;
+            gap: 4px;
+        }
+
+        .mini-cal-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            font-size: 14px;
+        }
+
+        .mini-cal-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mini-cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            text-align: center;
+        }
+
+        .mini-cal-day-header {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            padding: 4px 0;
+        }
+
+        .mini-cal-day {
+            font-size: 13px;
+            padding: 6px 2px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .mini-cal-day:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .mini-cal-day.today {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+        }
+
+        .mini-cal-day.holiday {
+            color: var(--danger);
+        }
+
+        .mini-cal-day.other-month {
+            color: var(--text-tertiary);
+            opacity: 0.4;
+        }
+
+        .mini-cal-day.selected {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .mini-cal-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .mini-cal-day.today.has-event::after {
+            background: white;
+        }
+
+        /* Holiday widget */
+        .holiday-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .holiday-item:last-child {
+            border-bottom: none;
+        }
+
+        .holiday-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .holiday-dot.international {
+            background: var(--primary);
+        }
+
+        .holiday-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .holiday-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Countdown widget */
+        .countdown-widget {
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .countdown-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .countdown-unit {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Quick convert */
+        .quick-convert {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-convert-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-card);
+            border-radius: var(--radius-full);
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .quick-convert-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ===== CALENDAR PAGE ===== */
+        .calendar-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .calendar-page-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .calendar-view-toggle {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            padding: 3px;
+        }
+
+        .view-toggle-btn {
+            padding: 6px 16px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-full);
+            font-family: var(--font);
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .view-toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calendar-type-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .cal-type-btn {
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            border-radius: var(--radius-full);
+            font-family: var(--font);
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .cal-type-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .full-calendar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .full-cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .full-cal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .full-cal-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .full-cal-nav-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            font-size: 16px;
+        }
+
+        .full-cal-nav-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .full-cal-today-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            font-family: var(--font);
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .full-cal-today-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .full-cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .full-cal-day-header {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            padding: 8px 0;
+        }
+
+        .full-cal-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            font-size: 15px;
+            gap: 2px;
+        }
+
+        .full-cal-day:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .full-cal-day.today {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+        }
+
+        .full-cal-day.selected {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .full-cal-day.holiday {
+            color: var(--danger);
+        }
+
+        .full-cal-day.today.holiday {
+            color: white;
+        }
+
+        .full-cal-day.other-month {
+            opacity: 0.3;
+        }
+
+        .full-cal-day .day-sub {
+            font-size: 9px;
+            color: var(--text-tertiary);
+            font-weight: 400;
+        }
+
+        .full-cal-day.today .day-sub {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .full-cal-day .event-dot {
+            position: absolute;
+            bottom: 4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .full-cal-day.today .event-dot {
+            background: white;
+        }
+
+        /* Year View */
+        .year-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .year-month-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .year-month-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .year-month-card.current {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .year-month-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .year-month-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .year-month-grid .ymd-header {
+            color: var(--text-tertiary);
+            font-weight: 600;
+            padding: 2px 0;
+        }
+
+        .year-month-grid .ymd {
+            padding: 2px 0;
+            border-radius: 3px;
+            color: var(--text-secondary);
+        }
+
+        .year-month-grid .ymd.today {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+        }
+
+        .year-month-grid .ymd.holiday {
+            color: var(--danger);
+        }
+
+        /* ===== CONVERT PAGE ===== */
+        .convert-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .convert-card {
+            margin-bottom: 20px;
+        }
+
+        .convert-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            font-family: var(--font);
+            font-size: 15px;
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .convert-btn {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .convert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .convert-btn:active {
+            transform: scale(0.97);
+        }
+
+        .convert-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(245, 158, 11, 0.05));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+
+        .convert-result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .convert-result-item {
+            padding: 12px;
+        }
+
+        .convert-result-cal {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .convert-result-date {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .convert-result-weekday {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Swap button */
+        .swap-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all var(--transition-fast);
+            font-size: 18px;
+            align-self: flex-end;
+            margin-bottom: 2px;
+        }
+
+        .swap-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        /* ===== EVENTS PAGE ===== */
+        .events-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .events-tab {
+            padding: 8px 18px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            border-radius: var(--radius-full);
+            font-family: var(--font);
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .events-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .event-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition);
+        }
+
+        .event-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .event-date-badge {
+            min-width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .event-date-badge .day {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .event-date-badge .month {
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .event-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .event-countdown {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .event-action-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            font-size: 14px;
+        }
+
+        .event-action-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .event-action-btn.edit:hover {
+            background: var(--primary);
+        }
+
+        .add-event-btn {
+            width: 100%;
+            padding: 14px;
+            border: 2px dashed var(--border-strong);
+            background: transparent;
+            border-radius: var(--radius-lg);
+            font-family: var(--font);
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .add-event-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* ===== AGE CALCULATOR ===== */
+        .age-result {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .age-card {
+            text-align: center;
+            padding: 20px 12px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(99, 102, 241, 0.02));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+
+        .age-card-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .age-card-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        .age-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .age-detail-card {
+            padding: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .age-detail-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .age-detail-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .birthday-countdown {
+            margin-top: 16px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: white;
+        }
+
+        .birthday-countdown-title {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .birthday-countdown-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        /* ===== SETTINGS PAGE ===== */
+        .settings-section {
+            margin-bottom: 24px;
+        }
+
+        .settings-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding-right: 4px;
+        }
+
+        .settings-list {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            transition: background var(--transition-fast);
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item:hover {
+            background: rgba(99, 102, 241, 0.03);
+        }
+
+        .settings-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .settings-item-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .settings-item-icon.purple { background: rgba(99, 102, 241, 0.1); color: var(--primary); }
+        .settings-item-icon.amber { background: rgba(245, 158, 11, 0.1); color: var(--accent); }
+        .settings-item-icon.green { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .settings-item-icon.red { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .settings-item-icon.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+
+        .settings-item-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .settings-item-text p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            width: 48px;
+            height: 28px;
+            background: var(--bg-tertiary);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+            padding: 0;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            left: 23px;
+        }
+
+        /* Select in settings */
+        .settings-select {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text-primary);
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Range slider */
+        .settings-range {
+            width: 120px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .settings-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: var(--bg-modal);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: modalIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            font-size: 18px;
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .modal-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .modal-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        /* ===== DATE DETAILS PANEL ===== */
+        .date-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .date-detail-item {
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .date-detail-item .label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-weight: 600;
+        }
+
+        .date-detail-item .value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 2px;
+        }
+
+        .date-detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        /* ===== HOLIDAYS LIST ===== */
+        .holidays-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .holiday-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .holiday-card:hover {
+            border-color: var(--primary);
+        }
+
+        .holiday-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .holiday-card-icon.iranian {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .holiday-card-icon.international {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .holiday-card-info {
+            flex: 1;
+        }
+
+        .holiday-card-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .holiday-card-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .holiday-card-category {
+            font-size: 11px;
+            padding: 2px 8px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+        }
+
+        /* ===== SAVED DATES ===== */
+        .saved-date-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 10px;
+            transition: all var(--transition);
+        }
+
+        .saved-date-card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .saved-date-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent), #fbbf24);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .saved-date-info {
+            flex: 1;
+        }
+
+        .saved-date-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .saved-date-value {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .saved-date-notes {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .home-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .home-grid .full-width {
+                grid-column: 1 / -1;
+            }
+
+            .full-cal-day {
+                font-size: 16px;
+            }
+
+            .convert-result-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .age-result {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .app-main {
+                padding-right: 40px;
+                padding-left: 40px;
+            }
+
+            .home-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-date-main {
+                font-size: 32px;
+            }
+
+            .home-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .glass-card {
+                padding: 14px;
+            }
+
+            .full-calendar {
+                padding: 14px;
+            }
+
+            .full-cal-day {
+                font-size: 13px;
+            }
+
+            .full-cal-day .day-sub {
+                display: none;
+            }
+
+            .convert-result-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .age-result {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .age-card-value {
+                font-size: 28px;
+            }
+
+            .year-view {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .date-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        [data-animations="off"] * {
+            animation-duration: 0s !important;
+            transition-duration: 0s !important;
+        }
+
+        /* ===== LOADING ===== */
+        .app-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .app-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            animation: loaderPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loaderPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .loader-text {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: calc(var(--header-height) + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 12px 20px;
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+            pointer-events: auto;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-tertiary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state-text {
+            font-size: 15px;
+        }
+
+        /* Section title */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* Focus styles */
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        button:focus:not(:focus-visible) {
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="app-loader" id="appLoader">
+        <div class="loader-icon">AC</div>
+        <div class="loader-text" data-i18n="loading">در حال بارگذاری...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-logo">
+            <div class="header-logo-icon">AC</div>
+            <span class="header-logo-text">ArmCalc</span>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle theme">🌙</button>
+            <button class="header-btn" id="langToggle" title="Language" aria-label="Toggle language">EN</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- HOME PAGE -->
+        <section class="page active" id="pageHome">
+            <div class="home-hero">
+                <div class="home-date-main" id="homeDateMain">--</div>
+                <div class="home-date-sub" id="homeDateSub">--</div>
+                <div class="home-weekday" id="homeWeekday">--</div>
+                <div class="live-clock" id="liveClock">--:--:--</div>
+            </div>
+
+            <div class="home-grid">
+                <!-- Mini Calendar -->
+                <div class="glass-card static full-width" style="grid-column: 1 / -1;">
+                    <div class="widget-title" data-i18n="calendar">تقویم</div>
+                    <div class="mini-calendar" id="homeMiniCalendar"></div>
+                </div>
+
+                <!-- Today's Holidays -->
+                <div class="glass-card static">
+                    <div class="widget-title" data-i18n="holidays">مناسبت‌ها</div>
+                    <div id="homeHolidays"></div>
+                </div>
+
+                <!-- Countdown Widget -->
+                <div class="glass-card static">
+                    <div class="widget-title" data-i18n="nextEvent">رویداد بعدی</div>
+                    <div class="countdown-widget" id="homeCountdown"></div>
+                </div>
+
+                <!-- Date Info Cards -->
+                <div class="glass-card static">
+                    <div class="widget-title" data-i18n="gregorian">میلادی</div>
+                    <div class="widget-value" id="homeGregorian">--</div>
+                    <div class="widget-label" id="homeGregorianLabel">--</div>
+                </div>
+
+                <div class="glass-card static">
+                    <div class="widget-title" data-i18n="hijri">قمری</div>
+                    <div class="widget-value" id="homeHijri">--</div>
+                    <div class="widget-label" id="homeHijriLabel">--</div>
+                </div>
+
+                <!-- Quick Convert -->
+                <div class="glass-card static full-width" style="grid-column: 1 / -1;">
+                    <div class="widget-title" data-i18n="quickConvert">تبدیل سریع</div>
+                    <div class="quick-convert">
+                        <button class="quick-convert-btn" onclick="App.navigate('convert')" data-i18n="jalaliToGregorian">جلالی → میلادی</button>
+                        <button class="quick-convert-btn" onclick="App.navigate('convert')" data-i18n="gregorianToJalali">میلادی → جلالی</button>
+                        <button class="quick-convert-btn" onclick="App.navigate('convert')" data-i18n="jalaliToHijri">جلالی → قمری</button>
+                        <button class="quick-convert-btn" onclick="App.navigate('convert')" data-i18n="hijriToJalali">قمری → جلالی</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALENDAR PAGE -->
+        <section class="page" id="pageCalendar">
+            <div class="calendar-page-header">
+                <h1 class="calendar-page-title" data-i18n="calendarTitle">تقویم</h1>
+                <div class="calendar-view-toggle">
+                    <button class="view-toggle-btn active" data-view="month" data-i18n="monthView">ماه</button>
+                    <button class="view-toggle-btn" data-view="year" data-i18n="yearView">سال</button>
+                </div>
+            </div>
+
+            <div class="calendar-type-selector">
+                <button class="cal-type-btn active" data-cal="jalali" data-i18n="jalali">جلالی</button>
+                <button class="cal-type-btn" data-cal="gregorian" data-i18n="gregorianBtn">میلادی</button>
+                <button class="cal-type-btn" data-cal="hijri" data-i18n="hijriBtn">قمری</button>
+            </div>
+
+            <!-- Month View -->
+            <div id="monthView">
+                <div class="full-calendar">
+                    <div class="full-cal-header">
+                        <div class="full-cal-nav">
+                            <button class="full-cal-nav-btn" id="calPrev" aria-label="Previous">›</button>
+                            <button class="full-cal-today-btn" id="calToday" data-i18n="today">امروز</button>
+                            <button class="full-cal-nav-btn" id="calNext" aria-label="Next">‹</button>
+                        </div>
+                        <div class="full-cal-title" id="calTitle">--</div>
+                    </div>
+                    <div class="full-cal-grid" id="calGrid"></div>
+                </div>
+            </div>
+
+            <!-- Year View -->
+            <div id="yearView" style="display:none;">
+                <div class="full-calendar">
+                    <div class="full-cal-header">
+                        <div class="full-cal-nav">
+                            <button class="full-cal-nav-btn" id="yearPrev" aria-label="Previous year">›</button>
+                            <button class="full-cal-today-btn" id="yearToday" data-i18n="today">امروز</button>
+                            <button class="full-cal-nav-btn" id="yearNext" aria-label="Next year">‹</button>
+                        </div>
+                        <div class="full-cal-title" id="yearTitle">--</div>
+                    </div>
+                    <div class="year-view" id="yearGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONVERT PAGE -->
+        <section class="page" id="pageConvert">
+            <h1 class="section-title" data-i18n="convertTitle">تبدیل تاریخ</h1>
+
+            <div class="convert-container">
+                <div class="glass-card static convert-card">
+                    <div class="convert-row">
+                        <div class="input-group">
+                            <label data-i18n="fromCalendar">از تقویم</label>
+                            <select id="convertFrom">
+                                <option value="jalali" data-i18n="jalali">جلالی</option>
+                                <option value="gregorian">Gregorian</option>
+                                <option value="hijri" data-i18n="hijri">قمری</option>
+                            </select>
+                        </div>
+                        <button class="swap-btn" id="convertSwap" aria-label="Swap">⇄</button>
+                        <div class="input-group">
+                            <label data-i18n="toCalendar">به تقویم</label>
+                            <select id="convertTo">
+                                <option value="gregorian">Gregorian</option>
+                                <option value="jalali" data-i18n="jalali">جلالی</option>
+                                <option value="hijri" data-i18n="hijri">قمری</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="convert-row" style="margin-top: 16px;">
+                        <div class="input-group">
+                            <label data-i18n="year">سال</label>
+                            <input type="number" id="convertYear" placeholder="1403" min="1" max="9999">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="month">ماه</label>
+                            <input type="number" id="convertMonth" placeholder="1" min="1" max="12">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="day">روز</label>
+                            <input type="number" id="convertDay" placeholder="1" min="1" max="31">
+                        </div>
+                        <button class="convert-btn" id="convertBtn" data-i18n="convert">تبدیل</button>
+                    </div>
+                </div>
+
+                <div class="convert-result glass-card static" id="convertResult" style="display:none;">
+                    <div class="convert-result-grid">
+                        <div class="convert-result-item">
+                            <div class="convert-result-cal" data-i18n="jalali">جلالی</div>
+                            <div class="convert-result-date" id="resultJalali">--</div>
+                            <div class="convert-result-weekday" id="resultJalaliWeekday">--</div>
+                        </div>
+                        <div class="convert-result-item">
+                            <div class="convert-result-cal">Gregorian</div>
+                            <div class="convert-result-date" id="resultGregorian">--</div>
+                            <div class="convert-result-weekday" id="resultGregorianWeekday">--</div>
+                        </div>
+                        <div class="convert-result-item">
+                            <div class="convert-result-cal" data-i18n="hijri">قمری</div>
+                            <div class="convert-result-date" id="resultHijri">--</div>
+                            <div class="convert-result-weekday" id="resultHijriWeekday">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Age Calculator -->
+                <div class="glass-card static" style="margin-top: 24px;">
+                    <div class="widget-title" data-i18n="ageCalculator">محاسبه سن</div>
+                    <div class="convert-row">
+                        <div class="input-group">
+                            <label data-i18n="birthDate">تاریخ تولد</label>
+                            <select id="ageCalType" style="margin-bottom:8px;">
+                                <option value="jalali" data-i18n="jalali">جلالی</option>
+                                <option value="gregorian">Gregorian</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="convert-row" style="margin-top: 8px;">
+                        <div class="input-group">
+                            <label data-i18n="year">سال</label>
+                            <input type="number" id="ageYear" placeholder="1370">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="month">ماه</label>
+                            <input type="number" id="ageMonth" placeholder="1" min="1" max="12">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="day">روز</label>
+                            <input type="number" id="ageDay" placeholder="1" min="1" max="31">
+                        </div>
+                        <button class="convert-btn" id="ageCalcBtn" data-i18n="calculate">محاسبه</button>
+                    </div>
+                    <div id="ageResult" style="display:none;">
+                        <div class="age-result">
+                            <div class="age-card">
+                                <div class="age-card-value" id="ageYears">0</div>
+                                <div class="age-card-label" data-i18n="years">سال</div>
+                            </div>
+                            <div class="age-card">
+                                <div class="age-card-value" id="ageMonths">0</div>
+                                <div class="age-card-label" data-i18n="monthsLabel">ماه</div>
+                            </div>
+                            <div class="age-card">
+                                <div class="age-card-value" id="ageDays">0</div>
+                                <div class="age-card-label" data-i18n="daysLabel">روز</div>
+                            </div>
+                        </div>
+                        <div class="age-details">
+                            <div class="age-detail-card">
+                                <div class="age-detail-value" id="ageTotalDays">0</div>
+                                <div class="age-detail-label" data-i18n="totalDays">کل روزها</div>
+                            </div>
+                            <div class="age-detail-card">
+                                <div class="age-detail-value" id="ageTotalMonths">0</div>
+                                <div class="age-detail-label" data-i18n="totalMonths">کل ماه‌ها</div>
+                            </div>
+                        </div>
+                        <div class="birthday-countdown">
+                            <div class="birthday-countdown-title" data-i18n="nextBirthday">تولد بعدی</div>
+                            <div class="birthday-countdown-value" id="nextBirthdayDays">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTS PAGE -->
+        <section class="page" id="pageEvents">
+            <h1 class="section-title" data-i18n="eventsTitle">رویدادها</h1>
+
+            <div class="events-tabs">
+                <button class="events-tab active" data-tab="countdowns" data-i18n="countdowns">شمارش معکوس</button>
+                <button class="events-tab" data-tab="saved" data-i18n="savedDates">تاریخ‌های ذخیره</button>
+                <button class="events-tab" data-tab="holidays" data-i18n="holidaysTab">تعطیلات</button>
+            </div>
+
+            <!-- Countdowns Tab -->
+            <div id="tabCountdowns">
+                <div class="events-list" id="countdownsList"></div>
+                <button class="add-event-btn" id="addCountdownBtn">
+                    <span>+</span>
+                    <span data-i18n="addCountdown">افزودن شمارش معکوس</span>
+                </button>
+            </div>
+
+            <!-- Saved Dates Tab -->
+            <div id="tabSaved" style="display:none;">
+                <div id="savedDatesList"></div>
+                <button class="add-event-btn" id="addSavedDateBtn">
+                    <span>+</span>
+                    <span data-i18n="addSavedDate">افزودن تاریخ ذخیره</span>
+                </button>
+            </div>
+
+            <!-- Holidays Tab -->
+            <div id="tabHolidays" style="display:none;">
+                <div class="holidays-list" id="holidaysFullList"></div>
+            </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="pageSettings">
+            <h1 class="section-title" data-i18n="settingsTitle">تنظیمات</h1>
+
+            <div class="settings-section">
+                <div class="settings-section-title" data-i18n="appearance">ظاهر</div>
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-icon purple">🎨</div>
+                            <div class="settings-item-text">
+                                <h4 data-i18n="theme">تم</h4>
+                                <p data-i18n="themeDesc">روشن، تاریک یا خودکار</p>
+                            </div>
+                        </div>
+                        <select class="settings-select" id="settingTheme">
+                            <option value="light" data-i18n="light">روشن</option>
+                            <option value="dark" data-i18n="dark">تاریک</option>
+                            <option value="auto" data-i18n="auto">خودکار</option>
+                        </select>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-icon blue">🌐</div>
+                            <div class="settings-item-text">
+                                <h4 data-i18n="language">زبان</h4>
+                                <p data-i18n="languageDesc">فارسی یا English</p>
+                            </div>
+                        </div>
+                        <select class="settings-select" id="settingLang">
+                            <option value="fa">فارسی</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title" data-i18n="glassEffect">افکت شیشه‌ای</div>
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-icon amber">💎</div>
+                            <div class="settings-item-text">
+                                <h4 data-i18n="glassIntensity">شدت شیشه</h4>
+                                <p data-i18n="glassIntensityDesc">کم، متوسط یا زیاد</p>
+                            </div>
+                        </div>
+                        <select class="settings-select" id="settingGlass">
+                            <option value="low" data-i18n="low">کم</option>
+                            <option value="medium" data-i18n="medium">متوسط</option>
+                            <option value="high" data-i18n="high">زیاد</option>
+                        </select>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-icon green">✨</div>
+                            <div class="settings-item-text">
+                                <h4 data-i18n="animations">انیمیشن‌ها</h4>
+                                <p data-i18n="animationsDesc">فعال یا غیرفعال</p>
+                            </div>
+                        </div>
+                        <button class="toggle-switch active" id="settingAnimations"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title" data-i18n="calendarPrefs">ترجیحات تقویم</div>
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-icon purple">📅</div>
+                            <div class="settings-item-text">
+                                <h4 data-i18n="defaultCalendar">تقویم پیش‌فرض</h4>
+                                <p data-i18n="defaultCalendarDesc">تقویم اصلی برنامه</p>
+                            </div>
+                        </div>
+                        <select class="settings-select" id="settingDefaultCal">
+                            <option value="jalali" data-i18n="jalali">جلالی</option>
+                            <option value="gregorian">Gregorian</option>
+                            <option value="hijri" data-i18n="hijri">قمری</option>
+                        </select>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-icon red">🗑️</div>
+                            <div class="settings-item-text">
+                                <h4 data-i18n="clearData">پاک‌سازی داده‌ها</h4>
+                                <p data-i18n="clearDataDesc">حذف تمام داده‌های ذخیره شده</p>
+                            </div>
+                        </div>
+                        <button class="modal-btn secondary" id="clearDataBtn" data-i18n="clear">پاک‌سازی</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center; padding: 20px; color: var(--text-tertiary); font-size: 12px;">
+                ArmCalc v1.0.0 — Made with ❤️
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home" aria-label="Home">
+            <span class="nav-item-icon">🏠</span>
+            <span class="nav-item-label" data-i18n="navHome">خانه</span>
+        </button>
+        <button class="nav-item" data-page="calendar" aria-label="Calendar">
+            <span class="nav-item-icon">📅</span>
+            <span class="nav-item-label" data-i18n="navCalendar">تقویم</span>
+        </button>
+        <button class="nav-item" data-page="convert" aria-label="Convert">
+            <span class="nav-item-icon">🔄</span>
+            <span class="nav-item-label" data-i18n="navConvert">تبدیل</span>
+        </button>
+        <button class="nav-item" data-page="events" aria-label="Events">
+            <span class="nav-item-icon">🎉</span>
+            <span class="nav-item-label" data-i18n="navEvents">رویدادها</span>
+        </button>
+        <button class="nav-item" data-page="settings" aria-label="Settings">
+            <span class="nav-item-icon">⚙️</span>
+            <span class="nav-item-label" data-i18n="navSettings">تنظیمات</span>
+        </button>
+    </nav>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <script>
+    // ============================================================
+    // ARMCALC - Complete Application
+    // ============================================================
+
+    'use strict';
+
+    // ===== CALENDAR CONVERSION ALGORITHMS =====
+
+    const CalendarConverter = {
+        // --- Jalali (Jalaali) Algorithm ---
+        // Based on the algorithm by Kazimierz M. Borkowski / JDF library
+        // Highly accurate for years 1-3177+
+
+        jalaliToGregorian(jy, jm, jd) {
+            jy = parseInt(jy); jm = parseInt(jm); jd = parseInt(jd);
+            if (jy > 979) jy -= 979;
+            else { /* handle small years */ }
+
+            let jdn = 365 * jy + Math.floor(jy / 33) * 8 + Math.floor((jy % 33 + 3) / 4) +
+                      78 + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30 + 186));
+
+            // Convert JDN to Gregorian
+            let J = jdn; // We need to add the epoch offset
+            // Actually let's use a more standard approach
+            return this._jalaliToGregorianAccurate(jy + (parseInt(jy) > 979 ? 0 : 0), jm, jd);
+        },
+
+        _jalaliToGregorianAccurate(jy, jm, jd) {
+            // Accurate Jalali to Gregorian using JDN
+            let gY, gM, gD;
+            let gy = (jy <= 979) ? 621 : 1600;
+            jy -= (jy <= 979) ? 0 : 979;
+
+            let days = 365 * jy + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4) +
+                       78 + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30 + 186));
+
+            gY = gy + 400 * Math.floor(days / 146097);
+            days %= 146097;
+
+            if (days > 36524) {
+                gY += 100 * Math.floor(--days / 36524);
+                days %= 36524;
+                if (days >= 365) days++;
+            }
+
+            gY += 4 * Math.floor(days / 1461);
+            days %= 1461;
+
+            if (days > 365) {
+                gY += Math.floor((days - 1) / 365);
+                days = (days - 1) % 365;
+            }
+
+            let gd = days + 1;
+            let sal_a = [0, 31, ((gY % 4 === 0 && gY % 100 !== 0) || gY % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+            gM = 0;
+            for (gM = 0; gM < 13 && gd > sal_a[gM]; gM++) {
+                gd -= sal_a[gM];
+            }
+            gD = gd;
+
+            return { year: gY, month: gM, day: gD };
+        },
+
+        gregorianToJalali(gy, gm, gd) {
+            gy = parseInt(gy); gm = parseInt(gm); gd = parseInt(gd);
+
+            let g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+            let jy = (gy <= 1600) ? 0 : 979;
+            gy -= (gy <= 1600) ? 621 : 1600;
+
+            let gy2 = (gm > 2) ? gy + 1 : gy;
+            let days = 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) +
+                       Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+
+            jy += 33 * Math.floor(days / 12053);
+            days %= 12053;
+
+            jy += 4 * Math.floor(days / 1461);
+            days %= 1461;
+
+            if (days > 365) {
+                jy += Math.floor((days - 1) / 365);
+                days = (days - 1) % 365;
+            }
+
+            let jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+            let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+
+            return { year: jy, month: jm, day: jd };
+        },
+
+        // --- Hijri (Islamic) Calendar ---
+        // Tabular Islamic Calendar (Kuwaiti algorithm)
+
+        gregorianToHijri(gy, gm, gd) {
+            gy = parseInt(gy); gm = parseInt(gm); gd = parseInt(gd);
+
+            let jd = this._gregorianToJD(gy, gm, gd);
+            return this._jdToHijri(jd);
+        },
+
+        hijriToGregorian(hy, hm, hd) {
+            hy = parseInt(hy); hm = parseInt(hm); hd = parseInt(hd);
+
+            let jd = this._hijriToJD(hy, hm, hd);
+            return this._jdToGregorian(jd);
+        },
+
+        _gregorianToJD(y, m, d) {
+            if (m <= 2) { y--; m += 12; }
+            let A = Math.floor(y / 100);
+            let B = 2 - A + Math.floor(A / 4);
+            return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+        },
+
+        _jdToGregorian(jd) {
+            let Z = Math.floor(jd + 0.5);
+            let A = Math.floor((Z - 1867216.25) / 36524.25);
+            A = Z + 1 + A - Math.floor(A / 4);
+            let B = A + 1524;
+            let C = Math.floor((B - 122.1) / 365.25);
+            let D = Math.floor(365.25 * C);
+            let E = Math.floor((B - D) / 30.6001);
+
+            let day = B - D - Math.floor(30.6001 * E);
+            let month = (E < 14) ? E - 1 : E - 13;
+            let year = (month > 2) ? C - 4716 : C - 4715;
+
+            return { year, month, day };
+        },
+
+        _hijriToJD(y, m, d) {
+            return Math.floor((11 * y + 3) / 30) + 354 * y + 30 * m - Math.floor((m - 1) / 2) + d + 1948440 - 385;
+        },
+
+        _jdToHijri(jd) {
+            jd = Math.floor(jd) + 0.5;
+            let y = Math.floor((30 * (jd - 1948440) + 10646) / 10631);
+            let m = Math.min(12, Math.ceil((jd - (29 + this._hijriToJD(y, 1, 1))) / 29.5) + 1);
+            if (m < 1) m = 1;
+            let d = jd - this._hijriToJD(y, m, 1) + 1;
+
+            // Verify and adjust
+            let jdCheck = this._hijriToJD(y, m, Math.floor(d));
+            if (Math.abs(jdCheck - jd + 0.5) > 3) {
+                m++;
+                if (m > 12) { m = 1; y++; }
+                d = jd - this._hijriToJD(y, m, 1) + 1;
+            }
+
+            return { year: y, month: Math.floor(m), day: Math.floor(d) };
+        },
+
+        // --- Cross conversions ---
+        jalaliToHijri(jy, jm, jd) {
+            let g = this._jalaliToGregorianAccurate(jy, jm, jd);
+            return this.gregorianToHijri(g.year, g.month, g.day);
+        },
+
+        hijriToJalali(hy, hm, hd) {
+            let g = this.hijriToGregorian(hy, hm, hd);
+            return this.gregorianToJalali(g.year, g.month, g.day);
+        },
+
+        // --- Utility ---
+        isJalaliLeap(jy) {
+            // Persian calendar leap year algorithm
+            let breaks = [1, 5, 9, 13, 17, 22, 26, 30];
+            let cycle = jy % 2820;
+            cycle = (cycle >= 474) ? cycle - 474 : cycle + 2820 - 474;
+            let rem = cycle % 128;
+            let test = false;
+            for (let b of breaks) {
+                if (rem === b) { test = true; break; }
+            }
+            // Simplified: use the 33-year cycle
+            let a = [1, 5, 9, 13, 17, 22, 26, 30];
+            let mod = jy % 33;
+            // More accurate check
+            let bp = -14;
+            let jp = jy;
+            if (jp > 0) jp--;
+            let cycles = Math.floor(jp / 2820);
+            let c = jp - cycles * 2820;
+            let leap = -14;
+            let pl = 0;
+            // Use standard approach
+            let v = (jy - (jy > 0 ? 474 : 473)) % 2820 + 474;
+            return (((v + 38) * 682) % 2816) < 682;
+        },
+
+        isGregorianLeap(y) {
+            return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+        },
+
+        isHijriLeap(hy) {
+            return [2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29].includes(hy % 30);
+        },
+
+        jalaliMonthLength(jy, jm) {
+            if (jm <= 6) return 31;
+            if (jm <= 11) return 30;
+            return this.isJalaliLeap(jy) ? 30 : 29;
+        },
+
+        gregorianMonthLength(gy, gm) {
+            let days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+            if (gm === 2 && this.isGregorianLeap(gy)) return 29;
+            return days[gm - 1];
+        },
+
+        hijriMonthLength(hy, hm) {
+            if (hm % 2 === 1) return 30;
+            if (hm === 12 && this.isHijriLeap(hy)) return 30;
+            return 29;
+        },
+
+        getDayOfWeek(gy, gm, gd) {
+            let jd = this._gregorianToJD(gy, gm, gd);
+            return Math.floor(jd + 1.5) % 7; // 0=Sunday
+        },
+
+        // Convert any to Gregorian first
+        convert(from, to, y, m, d) {
+            if (from === to) return { year: y, month: m, day: d };
+
+            // First convert to Gregorian
+            let g;
+            switch (from) {
+                case 'jalali':
+                    g = this._jalaliToGregorianAccurate(y, m, d);
+                    break;
+                case 'hijri':
+                    g = this.hijriToGregorian(y, m, d);
+                    break;
+                case 'gregorian':
+                    g = { year: y, month: m, day: d };
+                    break;
+            }
+
+            // Then convert from Gregorian to target
+            switch (to) {
+                case 'jalali':
+                    return this.gregorianToJalali(g.year, g.month, g.day);
+                case 'hijri':
+                    return this.gregorianToHijri(g.year, g.month, g.day);
+                case 'gregorian':
+                    return g;
+            }
+        }
+    };
+
+
+    // ===== INTERNATIONALIZATION =====
+    const i18n = {
+        fa: {
+            loading: 'در حال بارگذاری...',
+            calendar: 'تقویم',
+            holidays: 'مناسبت‌ها',
+            nextEvent: 'رویداد بعدی',
+            gregorian: 'میلادی',
+            hijri: 'قمری',
+            quickConvert: 'تبدیل سریع',
+            jalaliToGregorian: 'جلالی → میلادی',
+            gregorianToJalali: 'میلادی → جلالی',
+            jalaliToHijri: 'جلالی → قمری',
+            hijriToJalali: 'قمری → جلالی',
+            calendarTitle: 'تقویم',
+            monthView: 'ماه',
+            yearView: 'سال',
+            jalali: 'جلالی',
+            gregorianBtn: 'میلادی',
+            hijriBtn: 'قمری',
+            today: 'امروز',
+            convertTitle: 'تبدیل تاریخ',
+            fromCalendar: 'از تقویم',
+            toCalendar: 'به تقویم',
+            year: 'سال',
+            month: 'ماه',
+            day: 'روز',
+            convert: 'تبدیل',
+            ageCalculator: 'محاسبه سن',
+            birthDate: 'تاریخ تولد',
+            calculate: 'محاسبه',
+            years: 'سال',
+            monthsLabel: 'ماه',
+            daysLabel: 'روز',
+            totalDays: 'کل روزها',
+            totalMonths: 'کل ماه‌ها',
+            nextBirthday: 'تولد بعدی',
+            days: 'روز',
+            eventsTitle: 'رویدادها',
+            countdowns: 'شمارش معکوس',
+            savedDates: 'تاریخ‌های ذخیره',
+            holidaysTab: 'تعطیلات',
+            addCountdown: 'افزودن شمارش معکوس',
+            addSavedDate: 'افزودن تاریخ ذخیره',
+            settingsTitle: 'تنظیمات',
+            appearance: 'ظاهر',
+            theme: 'تم',
+            themeDesc: 'روشن، تاریک یا خودکار',
+            light: 'روشن',
+            dark: 'تاریک',
+            auto: 'خودکار',
+            language: 'زبان',
+            languageDesc: 'فارسی یا English',
+            glassEffect: 'افکت شیشه‌ای',
+            glassIntensity: 'شدت شیشه',
+            glassIntensityDesc: 'کم، متوسط یا زیاد',
+            low: 'کم',
+            medium: 'متوسط',
+            high: 'زیاد',
+            animations: 'انیمیشن‌ها',
+            animationsDesc: 'فعال یا غیرفعال',
+            calendarPrefs: 'ترجیحات تقویم',
+            defaultCalendar: 'تقویم پیش‌فرض',
+            defaultCalendarDesc: 'تقویم اصلی برنامه',
+            clearData: 'پاک‌سازی داده‌ها',
+            clearDataDesc: 'حذف تمام داده‌های ذخیره شده',
+            clear: 'پاک‌سازی',
+            navHome: 'خانه',
+            navCalendar: 'تقویم',
+            navConvert: 'تبدیل',
+            navEvents: 'رویدادها',
+            navSettings: 'تنظیمات',
+            noEvents: 'رویدادی وجود ندارد',
+            eventName: 'نام رویداد',
+            eventDate: 'تاریخ',
+            eventNotes: 'یادداشت',
+            save: 'ذخیره',
+            cancel: 'انصراف',
+            delete: 'حذف',
+            edit: 'ویرایش',
+            daysRemaining: 'روز مانده',
+            daysPassed: 'روز گذشته',
+            dayOfYear: 'روز سال',
+            weekNumber: 'شماره هفته',
+            untilNowruz: 'تا نوروز',
+            holiday: 'تعطیل',
+            notHoliday: 'عادی',
+            dateDetails: 'جزئیات تاریخ',
+            iranianHolidays: 'تعطیلات ایران',
+            intlHolidays: 'مناسبت‌های بین‌المللی',
+            remaining: 'مانده',
+            passed: 'گذشته',
+            dataCleared: 'داده‌ها پاک شدند',
+            saved: 'ذخیره شد',
+            deleted: 'حذف شد',
+            fillAll: 'لطفاً تمام فیلدها را پر کنید',
+            persianMonths: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],
+            gregorianMonths: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+            hijriMonths: ['محرم','صفر','ربیع‌الاول','ربیع‌الثانی','جمادی‌الاول','جمادی‌الثانی','رجب','شعبان','رمضان','شوال','ذی‌القعده','ذی‌الحجه'],
+            weekDays: ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],
+            weekDaysShort: ['ی','د','س','چ','پ','ج','ش'],
+            weekDaysCalendar: ['ش','ی','د','س','چ','پ','ج'],
+        },
+        en: {
+            loading: 'Loading...',
+            calendar: 'Calendar',
+            holidays: 'Holidays',
+            nextEvent: 'Next Event',
+            gregorian: 'Gregorian',
+            hijri: 'Hijri',
+            quickConvert: 'Quick Convert',
+            jalaliToGregorian: 'Jalali → Gregorian',
+            gregorianToJalali: 'Gregorian → Jalali',
+            jalaliToHijri: 'Jalali → Hijri',
+            hijriToJalali: 'Hijri → Jalali',
+            calendarTitle: 'Calendar',
+            monthView: 'Month',
+            yearView: 'Year',
+            jalali: 'Jalali',
+            gregorianBtn: 'Gregorian',
+            hijriBtn: 'Hijri',
+            today: 'Today',
+            convertTitle: 'Date Converter',
+            fromCalendar: 'From',
+            toCalendar: 'To',
+            year: 'Year',
+            month: 'Month',
+            day: 'Day',
+            convert: 'Convert',
+            ageCalculator: 'Age Calculator',
+            birthDate: 'Birth Date',
+            calculate: 'Calculate',
+            years: 'Years',
+            monthsLabel: 'Months',
+            daysLabel: 'Days',
+            totalDays: 'Total Days',
+            totalMonths: 'Total Months',
+            nextBirthday: 'Next Birthday',
+            days: 'days',
+            eventsTitle: 'Events',
+            countdowns: 'Countdowns',
+            savedDates: 'Saved Dates',
+            holidaysTab: 'Holidays',
+            addCountdown: 'Add Countdown',
+            addSavedDate: 'Add Saved Date',
+            settingsTitle: 'Settings',
+            appearance: 'Appearance',
+            theme: 'Theme',
+            themeDesc: 'Light, Dark or Auto',
+            light: 'Light',
+            dark: 'Dark',
+            auto: 'Auto',
+            language: 'Language',
+            languageDesc: 'Persian or English',
+            glassEffect: 'Glass Effect',
+            glassIntensity: 'Glass Intensity',
+            glassIntensityDesc: 'Low, Medium or High',
+            low: 'Low',
+            medium: 'Medium',
+            high: 'High',
+            animations: 'Animations',
+            animationsDesc: 'Enable or Disable',
+            calendarPrefs: 'Calendar Preferences',
+            defaultCalendar: 'Default Calendar',
+            defaultCalendarDesc: 'Primary calendar',
+            clearData: 'Clear Data',
+            clearDataDesc: 'Delete all saved data',
+            clear: 'Clear',
+            navHome: 'Home',
+            navCalendar: 'Calendar',
+            navConvert: 'Convert',
+            navEvents: 'Events',
+            navSettings: 'Settings',
+            noEvents: 'No events yet',
+            eventName: 'Event Name',
+            eventDate: 'Date',
+            eventNotes: 'Notes',
+            save: 'Save',
+            cancel: 'Cancel',
+            delete: 'Delete',
+            edit: 'Edit',
+            daysRemaining: 'days remaining',
+            daysPassed: 'days passed',
+            dayOfYear: 'Day of Year',
+            weekNumber: 'Week Number',
+            untilNowruz: 'Until Nowruz',
+            holiday: 'Holiday',
+            notHoliday: 'Normal',
+            dateDetails: 'Date Details',
+            iranianHolidays: 'Iranian Holidays',
+            intlHolidays: 'International Holidays',
+            remaining: 'remaining',
+            passed: 'passed',
+            dataCleared: 'Data cleared',
+            saved: 'Saved',
+            deleted: 'Deleted',
+            fillAll: 'Please fill all fields',
+            persianMonths: ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'],
+            gregorianMonths: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+            hijriMonths: ['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'],
+            weekDays: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+            weekDaysShort: ['S','M','T','W','T','F','S'],
+            weekDaysCalendar: ['S','M','T','W','T','F','S'],
+        }
+    };
+
+
+    // ===== HOLIDAYS DATA =====
+    const HolidaysData = {
+        iranian: [
+            { month: 1, day: 1, name: { fa: 'نوروز', en: 'Nowruz' }, category: 'national' },
+            { month: 1, day: 2, name: { fa: 'عید نوروز', en: 'Nowruz Holiday' }, category: 'national' },
+            { month: 1, day: 3, name: { fa: 'عید نوروز', en: 'Nowruz Holiday' }, category: 'national' },
+            { month: 1, day: 4, name: { fa: 'عید نوروز', en: 'Nowruz Holiday' }, category: 'national' },
+            { month: 1, day: 12, name: { fa: 'روز جمهوری اسلامی', en: 'Islamic Republic Day' }, category: 'national' },
+            { month: 1, day: 13, name: { fa: 'روز طبیعت', en: 'Nature Day (Sizdah Bedar)' }, category: 'national' },
+            { month: 3, day: 14, name: { fa: 'رحلت امام خمینی', en: 'Demise of Imam Khomeini' }, category: 'national' },
+            { month: 3, day: 15, name: { fa: 'قیام ۱۵ خرداد', en: 'Revolt of Khordad 15' }, category: 'national' },
+            { month: 11, day: 22, name: { fa: 'پیروزی انقلاب اسلامی', en: 'Islamic Revolution Day' }, category: 'national' },
+            { month: 12, day: 29, name: { fa: 'ملی شدن صنعت نفت', en: 'Oil Nationalization Day' }, category: 'national' },
+        ],
+        international: [
+            { month: 1, day: 1, name: { fa: 'سال نو میلادی', en: 'New Year\'s Day' }, category: 'international' },
+            { month: 3, day: 8, name: { fa: 'روز جهانی زن', en: 'International Women\'s Day' }, category: 'international' },
+            { month: 3, day: 21, name: { fa: 'روز جهانی نوروز', en: 'International Day of Nowruz' }, category: 'international' },
+            { month: 5, day: 1, name: { fa: 'روز جهانی کارگر', en: 'International Workers\' Day' }, category: 'international' },
+            { month: 6, day: 5, name: { fa: 'روز جهانی محیط زیست', en: 'World Environment Day' }, category: 'international' },
+            { month: 9, day: 21, name: { fa: 'روز جهانی صلح', en: 'International Day of Peace' }, category: 'international' },
+            { month: 10, day: 24, name: { fa: 'روز جهانی ملل متحد', en: 'United Nations Day' }, category: 'international' },
+            { month: 12, day: 10, name: { fa: 'روز جهانی حقوق بشر', en: 'Human Rights Day' }, category: 'international' },
+            { month: 12, day: 25, name: { fa: 'کریسمس', en: 'Christmas Day' }, category: 'international' },
+        ]
+    };
+
+
+    // ===== MAIN APPLICATION =====
+    const App = {
+        state: {
+            currentPage: 'home',
+            lang: 'fa',
+            theme: 'light',
+            glass: 'medium',
+            animations: true,
+            defaultCalendar: 'jalali',
+            calendarType: 'jalali',
+            calendarView: 'month',
+            calendarYear: 0,
+            calendarMonth: 0,
+            yearViewYear: 0,
+            selectedDate: null,
+            countdowns: [],
+            savedDates: [],
+            todayGregorian: null,
+            todayJalali: null,
+            todayHijri: null,
+        },
+
+        init() {
+            this.loadSettings();
+            this.setupToday();
+            this.initCalendar();
+            this.bindEvents();
+            this.updateUI();
+            this.startClock();
+            this.renderHome();
+            this.renderCalendar();
+            this.renderEvents();
+            this.renderHolidaysList();
+            this.applySettings();
+
+            // Hide loader
+            setTimeout(() => {
+                document.getElementById('appLoader').classList.add('hidden');
+            }, 600);
+        },
+
+        loadSettings() {
+            try {
+                const saved = localStorage.getItem('armcalc_settings');
+                if (saved) {
+                    const s = JSON.parse(saved);
+                    Object.assign(this.state, s);
+                }
+                const countdowns = localStorage.getItem('armcalc_countdowns');
+                if (countdowns) this.state.countdowns = JSON.parse(countdowns);
+                const savedDates = localStorage.getItem('armcalc_saveddates');
+                if (savedDates) this.state.savedDates = JSON.parse(savedDates);
+            } catch (e) {}
+        },
+
+        saveSettings() {
+            try {
+                const s = {
+                    lang: this.state.lang,
+                    theme: this.state.theme,
+                    glass: this.state.glass,
+                    animations: this.state.animations,
+                    defaultCalendar: this.state.defaultCalendar,
+                };
+                localStorage.setItem('armcalc_settings', JSON.stringify(s));
+                localStorage.setItem('armcalc_countdowns', JSON.stringify(this.state.countdowns));
+                localStorage.setItem('armcalc_saveddates', JSON.stringify(this.state.savedDates));
+            } catch (e) {}
+        },
+
+        setupToday() {
+            const now = new Date();
+            this.state.todayGregorian = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+            this.state.todayJalali = CalendarConverter.gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+            this.state.todayHijri = CalendarConverter.gregorianToHijri(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        },
+
+        initCalendar() {
+            const t = this.state.todayJalali;
+            this.state.calendarYear = t.year;
+            this.state.calendarMonth = t.month;
+            this.state.yearViewYear = t.year;
+        },
+
+        t(key) {
+            return (i18n[this.state.lang] && i18n[this.state.lang][key]) || key;
+        },
+
+        navigate(page) {
+            this.state.currentPage = page;
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + page.charAt(0).toUpperCase() + page.slice(1)).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => {
+                n.classList.toggle('active', n.dataset.page === page);
+            });
+
+            if (page === 'calendar') this.renderCalendar();
+            if (page === 'events') this.renderEvents();
+            if (page === 'home') this.renderHome();
+        },
+
+        bindEvents() {
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.addEventListener('click', () => this.navigate(btn.dataset.page));
+            });
+
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const themes = ['light', 'dark', 'auto'];
+                const idx = themes.indexOf(this.state.theme);
+                this.state.theme = themes[(idx + 1) % themes.length];
+                this.applyTheme();
+                this.saveSettings();
+                document.getElementById('settingTheme').value = this.state.theme;
+            });
+
+            // Language toggle
+            document.getElementById('langToggle').addEventListener('click', () => {
+                this.state.lang = this.state.lang === 'fa' ? 'en' : 'fa';
+                this.applyLanguage();
+                this.saveSettings();
+                document.getElementById('settingLang').value = this.state.lang;
+                this.updateUI();
+            });
+
+            // Calendar navigation
+            document.getElementById('calPrev').addEventListener('click', () => {
+                this.state.calendarMonth--;
+                if (this.state.calendarMonth < 1) {
+                    this.state.calendarMonth = 12;
+                    this.state.calendarYear--;
+                }
+                this.renderCalendar();
+            });
+
+            document.getElementById('calNext').addEventListener('click', () => {
+                this.state.calendarMonth++;
+                if (this.state.calendarMonth > 12) {
+                    this.state.calendarMonth = 1;
+                    this.state.calendarYear++;
+                }
+                this.renderCalendar();
+            });
+
+            document.getElementById('calToday').addEventListener('click', () => {
+                const t = this.state.calendarType === 'jalali' ? this.state.todayJalali :
+                          this.state.calendarType === 'hijri' ? this.state.todayHijri :
+                          this.state.todayGregorian;
+                this.state.calendarYear = t.year;
+                this.state.calendarMonth = t.month;
+                this.renderCalendar();
+            });
+
+            // Year view navigation
+            document.getElementById('yearPrev').addEventListener('click', () => {
+                this.state.yearViewYear--;
+                this.renderYearView();
+            });
+
+            document.getElementById('yearNext').addEventListener('click', () => {
+                this.state.yearViewYear++;
+                this.renderYearView();
+            });
+
+            document.getElementById('yearToday').addEventListener('click', () => {
+                const t = this.state.calendarType === 'jalali' ? this.state.todayJalali :
+                          this.state.calendarType === 'hijri' ? this.state.todayHijri :
+                          this.state.todayGregorian;
+                this.state.yearViewYear = t.year;
+                this.renderYearView();
+            });
+
+            // View toggle
+            document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.state.calendarView = btn.dataset.view;
+                    document.getElementById('monthView').style.display = btn.dataset.view === 'month' ? '' : 'none';
+                    document.getElementById('yearView').style.display = btn.dataset.view === 'year' ? '' : 'none';
+                    if (btn.dataset.view === 'year') this.renderYearView();
+                });
+            });
+
+            // Calendar type selector
+            document.querySelectorAll('.cal-type-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cal-type-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.state.calendarType = btn.dataset.cal;
+                    const t = btn.dataset.cal === 'jalali' ? this.state.todayJalali :
+                              btn.dataset.cal === 'hijri' ? this.state.todayHijri :
+                              this.state.todayGregorian;
+                    this.state.calendarYear = t.year;
+                    this.state.calendarMonth = t.month;
+                    this.state.yearViewYear = t.year;
+                    this.renderCalendar();
+                });
+            });
+
+            // Convert
+            document.getElementById('convertBtn').addEventListener('click', () => this.doConvert());
+            document.getElementById('convertSwap').addEventListener('click', () => {
+                const from = document.getElementById('convertFrom');
+                const to = document.getElementById('convertTo');
+                const tmp = from.value;
+                from.value = to.value;
+                to.value = tmp;
+            });
+
+            // Age calculator
+            document.getElementById('ageCalcBtn').addEventListener('click', () => this.doAgeCalc());
+
+            // Events tabs
+            document.querySelectorAll('.events-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.events-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById('tabCountdowns').style.display = tab.dataset.tab === 'countdowns' ? '' : 'none';
+                    document.getElementById('tabSaved').style.display = tab.dataset.tab === 'saved' ? '' : 'none';
+                    document.getElementById('tabHolidays').style.display = tab.dataset.tab === 'holidays' ? '' : 'none';
+                });
+            });
+
+            // Add countdown
+            document.getElementById('addCountdownBtn').addEventListener('click', () => this.showCountdownModal());
+
+            // Add saved date
+            document.getElementById('addSavedDateBtn').addEventListener('click', () => this.showSavedDateModal());
+
+            // Settings
+            document.getElementById('settingTheme').addEventListener('change', (e) => {
+                this.state.theme = e.target.value;
+                this.applyTheme();
+                this.saveSettings();
+            });
+
+            document.getElementById('settingLang').addEventListener('change', (e) => {
+                this.state.lang = e.target.value;
+                this.applyLanguage();
+                this.saveSettings();
+                this.updateUI();
+            });
+
+            document.getElementById('settingGlass').addEventListener('change', (e) => {
+                this.state.glass = e.target.value;
+                document.documentElement.setAttribute('data-glass', e.target.value);
+                this.saveSettings();
+            });
+
+            document.getElementById('settingAnimations').addEventListener('click', (e) => {
+                this.state.animations = !this.state.animations;
+                e.target.classList.toggle('active', this.state.animations);
+                document.documentElement.setAttribute('data-animations', this.state.animations ? 'on' : 'off');
+                this.saveSettings();
+            });
+
+            document.getElementById('settingDefaultCal').addEventListener('change', (e) => {
+                this.state.defaultCalendar = e.target.value;
+                this.saveSettings();
+            });
+
+            document.getElementById('clearDataBtn').addEventListener('click', () => {
+                if (confirm(this.state.lang === 'fa' ? 'آیا مطمئن هستید؟' : 'Are you sure?')) {
+                    localStorage.removeItem('armcalc_countdowns');
+                    localStorage.removeItem('armcalc_saveddates');
+                    this.state.countdowns = [];
+                    this.state.savedDates = [];
+                    this.saveSettings();
+                    this.renderEvents();
+                    this.showToast(this.t('dataCleared'));
+                }
+            });
+
+            // Modal close
+            document.getElementById('modalOverlay').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('modalOverlay')) this.closeModal();
+            });
+
+            // Keyboard support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') this.closeModal();
+            });
+
+            // Swipe support for calendar
+            let touchStartX = 0;
+            const calEl = document.getElementById('pageCalendar');
+            calEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+            calEl.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 60) {
+                    if (diff > 0) {
+                        // Swipe left (next in RTL = prev visually)
+                        if (this.state.calendarView === 'month') {
+                            this.state.calendarMonth++;
+                            if (this.state.calendarMonth > 12) { this.state.calendarMonth = 1; this.state.calendarYear++; }
+                        } else {
+                            this.state.yearViewYear++;
+                        }
+                    } else {
+                        if (this.state.calendarView === 'month') {
+                            this.state.calendarMonth--;
+                            if (this.state.calendarMonth < 1) { this.state.calendarMonth = 12; this.state.calendarYear--; }
+                        } else {
+                            this.state.yearViewYear--;
+                        }
+                    }
+                    this.renderCalendar();
+                }
+            }, { passive: true });
+        },
+
+        applySettings() {
+            this.applyTheme();
+            this.applyLanguage();
+            document.documentElement.setAttribute('data-glass', this.state.glass);
+            document.documentElement.setAttribute('data-animations', this.state.animations ? 'on' : 'off');
+
+            // Sync settings UI
+            document.getElementById('settingTheme').value = this.state.theme;
+            document.getElementById('settingLang').value = this.state.lang;
+            document.getElementById('settingGlass').value = this.state.glass;
+            document.getElementById('settingAnimations').classList.toggle('active', this.state.animations);
+            document.getElementById('settingDefaultCal').value = this.state.defaultCalendar;
+        },
+
+        applyTheme() {
+            let theme = this.state.theme;
+            if (theme === 'auto') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+        },
+
+        applyLanguage() {
+            const lang = this.state.lang;
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+            document.getElementById('langToggle').textContent = lang === 'fa' ? 'EN' : 'فا';
+
+            // Update all i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.textContent = i18n[lang][key];
+                }
+            });
+        },
+
+        updateUI() {
+            this.applyLanguage();
+            this.renderHome();
+            this.renderCalendar();
+            this.renderEvents();
+        },
+
+        startClock() {
+            const update = () => {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                document.getElementById('liveClock').textContent = `${h}:${m}:${s}`;
+            };
+            update();
+            setInterval(update, 1000);
+        },
+
+        // ===== HOME PAGE =====
+        renderHome() {
+            const t = this.state.todayJalali;
+            const g = this.state.todayGregorian;
+            const h = this.state.todayHijri;
+            const lang = this.state.lang;
+            const months = this.t('persianMonths');
+            const gMonths = this.t('gregorianMonths');
+            const hMonths = this.t('hijriMonths');
+            const weekDays = this.t('weekDays');
+
+            // Main date
+            document.getElementById('homeDateMain').textContent =
+                `${t.day} ${months[t.month - 1]} ${t.year}`;
+
+            document.getElementById('homeDateSub').textContent =
+                `${g.day} ${gMonths[g.month - 1]} ${g.year}`;
+
+            // Weekday
+            const dow = CalendarConverter.getDayOfWeek(g.year, g.month, g.day);
+            document.getElementById('homeWeekday').textContent = weekDays[dow];
+
+            // Gregorian card
+            document.getElementById('homeGregorian').textContent = `${g.day} ${gMonths[g.month - 1]}`;
+            document.getElementById('homeGregorianLabel').textContent = g.year;
+
+            // Hijri card
+            document.getElementById('homeHijri').textContent = `${h.day} ${hMonths[h.month - 1]}`;
+            document.getElementById('homeHijriLabel').textContent = h.year;
+
+            // Mini calendar
+            this.renderMiniCalendar();
+
+            // Holidays
+            this.renderHomeHolidays();
+
+            // Countdown
+            this.renderHomeCountdown();
+        },
+
+        renderMiniCalendar() {
+            const container = document.getElementById('homeMiniCalendar');
+            const t = this.state.todayJalali;
+            const year = this.state.calendarMonth ? this.state.calendarYear : t.year;
+            const month = this.state.calendarMonth || t.month;
+
+            // Get the first day of the month in Jalali
+            const firstDayGreg = CalendarConverter._jalaliToGregorianAccurate(
+                this.state.calendarYear || t.year,
+                this.state.calendarMonth || t.month,
+                1
+            );
+            const dow = CalendarConverter.getDayOfWeek(firstDayGreg.year, firstDayGreg.month, firstDayGreg.day);
+            // Convert to Saturday-based week (Jalali week starts on Saturday)
+            let startDow = (dow + 1) % 7; // 0=Saturday
+
+            const monthLength = CalendarConverter.jalaliMonthLength(
+                this.state.calendarYear || t.year,
+                this.state.calendarMonth || t.month
+            );
+
+            const months = this.t('persianMonths');
+            const weekHeaders = this.state.lang === 'fa' ?
+                ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] :
+                ['Sa', 'Su', 'Mo', 'Tu', 'We', 'Th', 'Fr'];
+
+            let html = `
+                <div class="mini-cal-header">
+                    <div class="mini-cal-title">${months[(this.state.calendarMonth || t.month) - 1]} ${this.state.calendarYear || t.year}</div>
+                </div>
+                <div class="mini-cal-grid">
+            `;
+
+            weekHeaders.forEach(d => {
+                html += `<div class="mini-cal-day-header">${d}</div>`;
+            });
+
+            // Empty cells before first day
+            for (let i = 0; i < startDow; i++) {
+                html += `<div class="mini-cal-day other-month"></div>`;
+            }
+
+            for (let d = 1; d <= monthLength; d++) {
+                const isToday = (this.state.calendarYear || t.year) === t.year &&
+                               (this.state.calendarMonth || t.month) === t.month &&
+                               d === t.day;
+                const isHoliday = this.isJalaliHoliday((this.state.calendarMonth || t.month), d);
+                const hasEvent = this.hasEventOnDate('jalali', this.state.calendarYear || t.year, this.state.calendarMonth || t.month, d);
+
+                let classes = 'mini-cal-day';
+                if (isToday) classes += ' today';
+                if (isHoliday) classes += ' holiday';
+                if (hasEvent) classes += ' has-event';
+
+                html += `<div class="${classes}" onclick="App.showDateDetails('jalali', ${this.state.calendarYear || t.year}, ${this.state.calendarMonth || t.month}, ${d})">${d}</div>`;
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        },
+
+        renderHomeHolidays() {
+            const container = document.getElementById('homeHolidays');
+            const t = this.state.todayJalali;
+            const g = this.state.todayGregorian;
+            const lang = this.state.lang;
+
+            let holidays = [];
+
+            // Check Iranian holidays
+            HolidaysData.iranian.forEach(h => {
+                if (h.month === t.month && h.day === t.day) {
+                    holidays.push({ ...h, type: 'iranian' });
+                }
+            });
+
+            // Check international holidays
+            HolidaysData.international.forEach(h => {
+                if (h.month === g.month && h.day === g.day) {
+                    holidays.push({ ...h, type: 'international' });
+                }
+            });
+
+            if (holidays.length === 0) {
+                container.innerHTML = `<div style="font-size:13px;color:var(--text-tertiary);padding:8px 0;">${lang === 'fa' ? 'مناسبتی برای امروز نیست' : 'No holidays today'}</div>`;
+                return;
+            }
+
+            let html = '';
+            holidays.forEach(h => {
+                html += `
+                    <div class="holiday-item">
+                        <div class="holiday-dot ${h.type === 'international' ? 'international' : ''}"></div>
+                        <div>
+                            <div class="holiday-name">${h.name[lang]}</div>
+                            <div class="holiday-desc">${h.category}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        },
+
+        renderHomeCountdown() {
+            const container = document.getElementById('homeCountdown');
+            const lang = this.state.lang;
+
+            // Find nearest countdown
+            const now = new Date();
+            let nearest = null;
+            let minDays = Infinity;
+
+            this.state.countdowns.forEach(cd => {
+                const target = this.getCountdownTarget(cd);
+                if (target) {
+                    const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+                    if (diff >= 0 && diff < minDays) {
+                        minDays = diff;
+                        nearest = cd;
+                    }
+                }
+            });
+
+            // Also check Nowruz
+            const t = this.state.todayJalali;
+            let nowruzDays;
+            if (t.month <= 12) {
+                const nowruzGreg = CalendarConverter._jalaliToGregorianAccurate(t.year + (t.month > 1 || t.day > 1 ? 0 : 0), 1, 1);
+                let nowruzDate;
+                if (t.month === 1 && t.day === 1) {
+                    nowruzDays = 0;
+                } else {
+                    const nowruzGregNext = CalendarConverter._jalaliToGregorianAccurate(t.year + 1, 1, 1);
+                    const nowruzD = new Date(nowruzGregNext.year, nowruzGregNext.month - 1, nowruzGregNext.day);
+                    nowruzDays = Math.ceil((nowruzD - now) / (1000 * 60 * 60 * 24));
+                }
+            }
+
+            if (nearest && minDays <= (nowruzDays || 999)) {
+                container.innerHTML = `
+                    <div class="countdown-title">${nearest.name}</div>
+                    <div class="countdown-number">${minDays}</div>
+                    <div class="countdown-unit">${lang === 'fa' ? 'روز مانده' : 'days remaining'}</div>
+                `;
+            } else if (nowruzDays !== undefined) {
+                container.innerHTML = `
+                    <div class="countdown-title">${lang === 'fa' ? 'نوروز' : 'Nowruz'}</div>
+                    <div class="countdown-number">${nowruzDays}</div>
+                    <div class="countdown-unit">${lang === 'fa' ? 'روز مانده' : 'days remaining'}</div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div style="font-size:13px;color:var(--text-tertiary);">${lang === 'fa' ? 'رویدادی نیست' : 'No events'}</div>
+                `;
+            }
+        },
+
+        getCountdownTarget(cd) {
+            try {
+                let g;
+                if (cd.calendarType === 'jalali') {
+                    g = CalendarConverter._jalaliToGregorianAccurate(cd.year, cd.month, cd.day);
+                } else if (cd.calendarType === 'hijri') {
+                    g = CalendarConverter.hijriToGregorian(cd.year, cd.month, cd.day);
+                } else {
+                    g = { year: cd.year, month: cd.month, day: cd.day };
+                }
+                return new Date(g.year, g.month - 1, g.day);
+            } catch (e) {
+                return null;
+            }
+        },
+
+        // ===== CALENDAR =====
+        renderCalendar() {
+            if (this.state.calendarView === 'month') {
+                this.renderMonthView();
+            } else {
+                this.renderYearView();
+            }
+        },
+
+        renderMonthView() {
+            const type = this.state.calendarType;
+            const year = this.state.calendarYear;
+            const month = this.state.calendarMonth;
+            const lang = this.state.lang;
+
+            // Title
+            let title;
+            if (type === 'jalali') {
+                title = `${this.t('persianMonths')[month - 1]} ${year}`;
+            } else if (type === 'gregorian') {
+                title = `${this.t('gregorianMonths')[month - 1]} ${year}`;
+            } else {
+                title = `${this.t('hijriMonths')[month - 1]} ${year}`;
+            }
+            document.getElementById('calTitle').textContent = title;
+
+            // Get month data
+            let firstDayDate, monthLength, todayInfo;
+
+            if (type === 'jalali') {
+                firstDayDate = CalendarConverter._jalaliToGregorianAccurate(year, month, 1);
+                monthLength = CalendarConverter.jalaliMonthLength(year, month);
+                todayInfo = this.state.todayJalali;
+            } else if (type === 'gregorian') {
+                firstDayDate = { year, month, day: 1 };
+                monthLength = CalendarConverter.gregorianMonthLength(year, month);
+                todayInfo = this.state.todayGregorian;
+            } else {
+                const gFirst = CalendarConverter.hijriToGregorian(year, month, 1);
+                firstDayDate = gFirst;
+                monthLength = CalendarConverter.hijriMonthLength(year, month);
+                todayInfo = this.state.todayHijri;
+            }
+
+            const dow = CalendarConverter.getDayOfWeek(firstDayDate.year, firstDayDate.month, firstDayDate.day);
+
+            // For Jalali, week starts on Saturday. For Gregorian/Hijri on Sunday (or Saturday for Iran)
+            let startDow;
+            if (type === 'jalali') {
+                startDow = (dow + 1) % 7; // Saturday = 0
+            } else {
+                startDow = dow; // Sunday = 0
+            }
+
+            // Week headers
+            let weekHeaders;
+            if (type === 'jalali') {
+                weekHeaders = lang === 'fa' ?
+                    ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] :
+                    ['Sa', 'Su', 'Mo', 'Tu', 'We', 'Th', 'Fr'];
+            } else {
+                weekHeaders = lang === 'fa' ?
+                    ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'] :
+                    ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+            }
+
+            let html = '';
+            weekHeaders.forEach(d => {
+                html += `<div class="full-cal-day-header">${d}</div>`;
+            });
+
+            // Empty cells
+            for (let i = 0; i < startDow; i++) {
+                html += `<div class="full-cal-day other-month"></div>`;
+            }
+
+            // Get sub-calendar dates for display
+            for (let d = 1; d <= monthLength; d++) {
+                const isToday = todayInfo.year === year && todayInfo.month === month && todayInfo.day === d;
+                let isHoliday = false;
+                let subText = '';
+
+                if (type === 'jalali') {
+                    isHoliday = this.isJalaliHoliday(month, d);
+                    // Show Gregorian as sub
+                    const gDate = CalendarConverter._jalaliToGregorianAccurate(year, month, d);
+                    subText = gDate.day;
+                } else if (type === 'gregorian') {
+                    const jDate = CalendarConverter.gregorianToJalali(year, month, d);
+                    subText = jDate.day;
+                    isHoliday = this.isGregorianHoliday(month, d);
+                } else {
+                    const jDate = CalendarConverter.hijriToJalali(year, month, d);
+                    subText = jDate.day;
+                }
+
+                const hasEvent = this.hasEventOnDate(type, year, month, d);
+
+                let classes = 'full-cal-day';
+                if (isToday) classes += ' today';
+                if (isHoliday) classes += ' holiday';
+                if (hasEvent) classes += '';
+
+                html += `<div class="${classes}" onclick="App.showDateDetails('${type}', ${year}, ${month}, ${d})">
+                    ${d}
+                    <span class="day-sub">${subText}</span>
+                    ${hasEvent ? '<span class="event-dot"></span>' : ''}
+                </div>`;
+            }
+
+            document.getElementById('calGrid').innerHTML = html;
+        },
+
+        renderYearView() {
+            const type = this.state.calendarType;
+            const year = this.state.yearViewYear;
+            const lang = this.state.lang;
+
+            let title;
+            if (type === 'jalali') title = `${year}`;
+            else if (type === 'gregorian') title = `${year}`;
+            else title = `${year} ${lang === 'fa' ? 'هجری قمری' : 'AH'}`;
+
+            document.getElementById('yearTitle').textContent = title;
+
+            const months = type === 'jalali' ? this.t('persianMonths') :
+                          type === 'gregorian' ? this.t('gregorianMonths') :
+                          this.t('hijriMonths');
+
+            const todayInfo = type === 'jalali' ? this.state.todayJalali :
+                             type === 'gregorian' ? this.state.todayGregorian :
+                             this.state.todayHijri;
+
+            let html = '';
+
+            for (let m = 1; m <= 12; m++) {
+                const isCurrentMonth = todayInfo.year === year && todayInfo.month === m;
+                let monthLength;
+
+                if (type === 'jalali') monthLength = CalendarConverter.jalaliMonthLength(year, m);
+                else if (type === 'gregorian') monthLength = CalendarConverter.gregorianMonthLength(year, m);
+                else monthLength = CalendarConverter.hijriMonthLength(year, m);
+
+                html += `<div class="year-month-card ${isCurrentMonth ? 'current' : ''}" onclick="App.goToMonth(${year}, ${m})">
+                    <div class="year-month-name">${months[m - 1]}</div>
+                    <div class="year-month-grid">`;
+
+                // Mini headers
+                const headers = type === 'jalali' ?
+                    (lang === 'fa' ? ['ش','ی','د','س','چ','پ','ج'] : ['S','S','M','T','W','T','F']) :
+                    (lang === 'fa' ? ['ی','د','س','چ','پ','ج','ش'] : ['S','M','T','W','T','F','S']);
+
+                headers.forEach(h => {
+                    html += `<div class="ymd-header">${h}</div>`;
+                });
+
+                // First day
+                let firstDayDate;
+                if (type === 'jalali') {
+                    firstDayDate = CalendarConverter._jalaliToGregorianAccurate(year, m, 1);
+                } else if (type === 'gregorian') {
+                    firstDayDate = { year, month: m, day: 1 };
+                } else {
+                    firstDayDate = CalendarConverter.hijriToGregorian(year, m, 1);
+                }
+
+                const dow = CalendarConverter.getDayOfWeek(firstDayDate.year, firstDayDate.month, firstDayDate.day);
+                let startDow = type === 'jalali' ? (dow + 1) % 7 : dow;
+
+                for (let i = 0; i < startDow; i++) {
+                    html += '<div class="ymd"></div>';
+                }
+
+                for (let d = 1; d <= monthLength; d++) {
+                    const isToday = isCurrentMonth && todayInfo.day === d;
+                    let isHoliday = false;
+                    if (type === 'jalali') isHoliday = this.isJalaliHoliday(m, d);
+                    else if (type === 'gregorian') isHoliday = this.isGregorianHoliday(m, d);
+
+                    let cls = 'ymd';
+                    if (isToday) cls += ' today';
+                    if (isHoliday) cls += ' holiday';
+
+                    html += `<div class="${cls}">${d}</div>`;
+                }
+
+                html += '</div></div>';
+            }
+
+            document.getElementById('yearGrid').innerHTML = html;
+        },
+
+        goToMonth(year, month) {
+            this.state.calendarYear = year;
+            this.state.calendarMonth = month;
+            this.state.calendarView = 'month';
+            document.querySelectorAll('.view-toggle-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.view === 'month');
+            });
+            document.getElementById('monthView').style.display = '';
+            document.getElementById('yearView').style.display = 'none';
+            this.renderMonthView();
+        },
+
+        // ===== DATE DETAILS =====
+        showDateDetails(type, year, month, day) {
+            const lang = this.state.lang;
+
+            // Convert to all calendars
+            let g, j, h;
+            if (type === 'jalali') {
+                j = { year, month, day };
+                g = CalendarConverter._jalaliToGregorianAccurate(year, month, day);
+                h = CalendarConverter.gregorianToHijri(g.year, g.month, g.day);
+            } else if (type === 'gregorian') {
+                g = { year, month, day };
+                j = CalendarConverter.gregorianToJalali(year, month, day);
+                h = CalendarConverter.gregorianToHijri(year, month, day);
+            } else {
+                h = { year, month, day };
+                g = CalendarConverter.hijriToGregorian(year, month, day);
+                j = CalendarConverter.gregorianToJalali(g.year, g.month, g.day);
+            }
+
+            const dow = CalendarConverter.getDayOfWeek(g.year, g.month, g.day);
+            const weekDays = this.t('weekDays');
+
+            // Day of year
+            let dayOfYear = 0;
+            if (type === 'jalali') {
+                for (let m = 1; m < month; m++) {
+                    dayOfYear += CalendarConverter.jalaliMonthLength(year, m);
+                }
+                dayOfYear += day;
+            } else {
+                for (let m = 1; m < month; m++) {
+                    dayOfYear += CalendarConverter.gregorianMonthLength(year, m);
+                }
+                dayOfYear += day;
+            }
+
+            const totalDaysInYear = type === 'jalali' ?
+                (CalendarConverter.isJalaliLeap(year) ? 366 : 365) :
+                (CalendarConverter.isGregorianLeap(year) ? 366 : 365);
+
+            const daysRemaining = totalDaysInYear - dayOfYear;
+
+            // Week number (approximate)
+            const weekNum = Math.ceil(dayOfYear / 7);
+
+            // Nowruz countdown
+            let nowruzDays = '--';
+            const nowruzJ = { year: j.year + (j.month > 1 || (j.month === 1 && j.day > 1) ? 1 : 0), month: 1, day: 1 };
+            const nowruzG = CalendarConverter._jalaliToGregorianAccurate(nowruzJ.year, 1, 1);
+            const nowruzDate = new Date(nowruzG.year, nowruzG.month - 1, nowruzG.day);
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            nowruzDays = Math.ceil((nowruzDate - today) / (1000 * 60 * 60 * 24));
+            if (nowruzDays < 0) nowruzDays = 0;
+
+            // Holiday check
+            let isHoliday = false;
+            let holidayName = '';
+            if (type === 'jalali') {
+                isHoliday = this.isJalaliHoliday(month, day);
+                const hData = HolidaysData.iranian.find(h => h.month === month && h.day === day);
+                if (hData) holidayName = hData.name[lang];
+            }
+            if (!isHoliday) {
+                const iData = HolidaysData.international.find(h => h.month === g.month && h.day === g.day);
+                if (iData) { isHoliday = true; holidayName = iData.name[lang]; }
+            }
+
+            const months = this.t('persianMonths');
+            const gMonths = this.t('gregorianMonths');
+            const hMonths = this.t('hijriMonths');
+
+            const modalHtml = `
+                <div class="modal-header">
+                    <div class="modal-title">${this.t('dateDetails')}</div>
+                    <button class="modal-close" onclick="App.closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="date-details-grid">
+                        <div class="date-detail-item">
+                            <div class="label">${this.t('jalali')}</div>
+                            <div class="value">${j.day} ${months[j.month - 1]} ${j.year}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${this.t('gregorian')}</div>
+                            <div class="value">${g.day} ${gMonths[g.month - 1]} ${g.year}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${this.t('hijri')}</div>
+                            <div class="value">${h.day} ${hMonths[h.month - 1]} ${h.year}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${lang === 'fa' ? 'روز هفته' : 'Weekday'}</div>
+                            <div class="value">${weekDays[dow]}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${this.t('weekNumber')}</div>
+                            <div class="value">${weekNum}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${this.t('dayOfYear')}</div>
+                            <div class="value">${dayOfYear}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${lang === 'fa' ? 'روزهای گذشته سال' : 'Days Passed'}</div>
+                            <div class="value">${dayOfYear} ${this.t('passed')}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${lang === 'fa' ? 'روزهای مانده سال' : 'Days Remaining'}</div>
+                            <div class="value">${daysRemaining} ${this.t('remaining')}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${this.t('untilNowruz')}</div>
+                            <div class="value">${nowruzDays} ${lang === 'fa' ? 'روز' : 'days'}</div>
+                        </div>
+                        <div class="date-detail-item">
+                            <div class="label">${lang === 'fa' ? 'وضعیت' : 'Status'}</div>
+                            <div class="value" style="color: ${isHoliday ? 'var(--danger)' : 'var(--success)'}">
+                                ${isHoliday ? this.t('holiday') : this.t('notHoliday')}
+                                ${holidayName ? ' — ' + holidayName : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            this.showModal(modalHtml);
+        },
+
+        // ===== CONVERT =====
+        doConvert() {
+            const from = document.getElementById('convertFrom').value;
+            const to = document.getElementById('convertTo').value;
+            const y = parseInt(document.getElementById('convertYear').value);
+            const m = parseInt(document.getElementById('convertMonth').value);
+            const d = parseInt(document.getElementById('convertDay').value);
+
+            if (!y || !m || !d) {
+                this.showToast(this.t('fillAll'));
+                return;
+            }
+
+            const result = CalendarConverter.convert(from, to, y, m, d);
+
+            // Also get all three calendar dates
+            let g, j, h;
+            if (from === 'gregorian') {
+                g = { year: y, month: m, day: d };
+                j = CalendarConverter.gregorianToJalali(y, m, d);
+                h = CalendarConverter.gregorianToHijri(y, m, d);
+            } else if (from === 'jalali') {
+                j = { year: y, month: m, day: d };
+                g = CalendarConverter._jalaliToGregorianAccurate(y, m, d);
+                h = CalendarConverter.gregorianToHijri(g.year, g.month, g.day);
+            } else {
+                h = { year: y, month: m, day: d };
+                g = CalendarConverter.hijriToGregorian(y, m, d);
+                j = CalendarConverter.gregorianToJalali(g.year, g.month, g.day);
+            }
+
+            const dow = CalendarConverter.getDayOfWeek(g.year, g.month, g.day);
+            const weekDays = this.t('weekDays');
+            const months = this.t('persianMonths');
+            const gMonths = this.t('gregorianMonths');
+            const hMonths = this.t('hijriMonths');
+
+            document.getElementById('resultJalali').textContent = `${j.day} ${months[j.month - 1]} ${j.year}`;
+            document.getElementById('resultJalaliWeekday').textContent = weekDays[dow];
+            document.getElementById('resultGregorian').textContent = `${g.day} ${gMonths[g.month - 1]} ${g.year}`;
+            document.getElementById('resultGregorianWeekday').textContent = weekDays[dow];
+            document.getElementById('resultHijri').textContent = `${h.day} ${hMonths[h.month - 1]} ${h.year}`;
+            document.getElementById('resultHijriWeekday').textContent = weekDays[dow];
+
+            document.getElementById('convertResult').style.display = '';
+        },
+
+        // ===== AGE CALCULATOR =====
+        doAgeCalc() {
+            const calType = document.getElementById('ageCalType').value;
+            const y = parseInt(document.getElementById('ageYear').value);
+            const m = parseInt(document.getElementById('ageMonth').value);
+            const d = parseInt(document.getElementById('ageDay').value);
+
+            if (!y || !m || !d) {
+                this.showToast(this.t('fillAll'));
+                return;
+            }
+
+            // Convert birth date to Gregorian
+            let birthG;
+            if (calType === 'jalali') {
+                birthG = CalendarConverter._jalaliToGregorianAccurate(y, m, d);
+            } else {
+                birthG = { year: y, month: m, day: d };
+            }
+
+            const birthDate = new Date(birthG.year, birthG.month - 1, birthG.day);
+            const now = new Date();
+
+            if (birthDate > now) {
+                this.showToast(this.state.lang === 'fa' ? 'تاریخ تولد نمی‌تواند در آینده باشد' : 'Birth date cannot be in the future');
+                return;
+            }
+
+            // Calculate age
+            let years = now.getFullYear() - birthDate.getFullYear();
+            let months = now.getMonth() - birthDate.getMonth();
+            let days = now.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // Total days
+            const totalDays = Math.floor((now - birthDate) / (1000 * 60 * 60 * 24));
+            const totalMonths = years * 12 + months;
+
+            // Next birthday
+            let nextBirthday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+            if (nextBirthday <= now) {
+                nextBirthday = new Date(now.getFullYear() + 1, birthDate.getMonth(), birthDate.getDate());
+            }
+            const birthdayDays = Math.ceil((nextBirthday - now) / (1000 * 60 * 60 * 24));
+
+            document.getElementById('ageYears').textContent = years;
+            document.getElementById('ageMonths').textContent = months;
+            document.getElementById('ageDays').textContent = days;
+            document.getElementById('ageTotalDays').textContent = totalDays.toLocaleString();
+            document.getElementById('ageTotalMonths').textContent = totalMonths.toLocaleString();
+            document.getElementById('nextBirthdayDays').textContent = `${birthdayDays} ${this.t('days')}`;
+
+            document.getElementById('ageResult').style.display = '';
+        },
+
+        // ===== EVENTS =====
+        renderEvents() {
+            this.renderCountdowns();
+            this.renderSavedDates();
+        },
+
+        renderCountdowns() {
+            const container = document.getElementById('countdownsList');
+            const lang = this.state.lang;
+            const now = new Date();
+
+            if (this.state.countdowns.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <div class="empty-state-icon">⏰</div>
+                    <div class="empty-state-text">${lang === 'fa' ? 'شمارش معکوسی وجود ندارد' : 'No countdowns yet'}</div>
+                </div>`;
+                return;
+            }
+
+            // Sort by nearest
+            let sorted = this.state.countdowns.map((cd, idx) => {
+                const target = this.getCountdownTarget(cd);
+                const diff = target ? Math.ceil((target - now) / (1000 * 60 * 60 * 24)) : 9999;
+                return { ...cd, idx, diff };
+            }).sort((a, b) => a.diff - b.diff);
+
+            let html = '';
+            sorted.forEach(cd => {
+                const months = cd.calendarType === 'jalali' ? this.t('persianMonths') :
+                              cd.calendarType === 'hijri' ? this.t('hijriMonths') :
+                              this.t('gregorianMonths');
+
+                html += `
+                    <div class="event-card">
+                        <div class="event-date-badge">
+                            <div class="day">${cd.day}</div>
+                            <div class="month">${months[cd.month - 1]}</div>
+                        </div>
+                        <div class="event-info">
+                            <div class="event-name">${cd.name}</div>
+                            <div class="event-meta">${cd.year} — ${cd.calendarType}</div>
+                        </div>
+                        <div class="event-countdown">${cd.diff >= 0 ? cd.diff + ' ' + (lang === 'fa' ? 'روز' : 'days') : (lang === 'fa' ? 'گذشته' : 'passed')}</div>
+                        <div class="event-actions">
+                            <button class="event-action-btn edit" onclick="App.editCountdown(${cd.idx})" title="${this.t('edit')}">✎</button>
+                            <button class="event-action-btn" onclick="App.deleteCountdown(${cd.idx})" title="${this.t('delete')}">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        },
+
+        renderSavedDates() {
+            const container = document.getElementById('savedDatesList');
+            const lang = this.state.lang;
+
+            if (this.state.savedDates.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <div class="empty-state-icon">📌</div>
+                    <div class="empty-state-text">${lang === 'fa' ? 'تاریخ ذخیره‌شده‌ای وجود ندارد' : 'No saved dates yet'}</div>
+                </div>`;
+                return;
+            }
+
+            let html = '';
+            this.state.savedDates.forEach((sd, idx) => {
+                const months = sd.calendarType === 'jalali' ? this.t('persianMonths') :
+                              sd.calendarType === 'hijri' ? this.t('hijriMonths') :
+                              this.t('gregorianMonths');
+
+                html += `
+                    <div class="saved-date-card">
+                        <div class="saved-date-icon">📌</div>
+                        <div class="saved-date-info">
+                            <div class="saved-date-name">${sd.name}</div>
+                            <div class="saved-date-value">${sd.day} ${months[sd.month - 1]} ${sd.year}</div>
+                            ${sd.notes ? `<div class="saved-date-notes">${sd.notes}</div>` : ''}
+                        </div>
+                        <div class="event-actions">
+                            <button class="event-action-btn" onclick="App.deleteSavedDate(${idx})" title="${this.t('delete')}">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        },
+
+        renderHolidaysList() {
+            const container = document.getElementById('holidaysFullList');
+            const lang = this.state.lang;
+
+            let html = `<h3 style="margin-bottom:12px;font-size:16px;">${this.t('iranianHolidays')}</h3>`;
+            html += '<div class="holidays-list" style="margin-bottom:24px;">';
+            HolidaysData.iranian.forEach(h => {
+                html += `
+                    <div class="holiday-card">
+                        <div class="holiday-card-icon iranian">🇮🇷</div>
+                        <div class="holiday-card-info">
+                            <div class="holiday-card-name">${h.name[lang]}</div>
+                            <div class="holiday-card-date">${h.day} ${this.t('persianMonths')[h.month - 1]}</div>
+                        </div>
+                        <span class="holiday-card-category">${h.category}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            html += `<h3 style="margin-bottom:12px;font-size:16px;">${this.t('intlHolidays')}</h3>`;
+            html += '<div class="holidays-list">';
+            HolidaysData.international.forEach(h => {
+                html += `
+                    <div class="holiday-card">
+                        <div class="holiday-card-icon international">🌍</div>
+                        <div class="holiday-card-info">
+                            <div class="holiday-card-name">${h.name[lang]}</div>
+                            <div class="holiday-card-date">${h.day} ${this.t('gregorianMonths')[h.month - 1]}</div>
+                        </div>
+                        <span class="holiday-card-category">${h.category}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            container.innerHTML = html;
+        },
+
+        // ===== MODALS =====
+        showModal(html) {
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('modalOverlay').classList.add('active');
+        },
+
+        closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        },
+
+        showCountdownModal(editIdx) {
+            const lang = this.state.lang;
+            const cd = editIdx !== undefined ? this.state.countdowns[editIdx] : null;
+            const isEdit = !!cd;
+
+            const html = `
+                <div class="modal-header">
+                    <div class="modal-title">${isEdit ? this.t('edit') : this.t('addCountdown')}</div>
+                    <button class="modal-close" onclick="App.closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>${this.t('eventName')}</label>
+                        <input type="text" id="modalCdName" value="${cd ? cd.name : ''}" placeholder="${lang === 'fa' ? 'مثلاً: تولد' : 'e.g. Birthday'}">
+                    </div>
+                    <div class="input-group">
+                        <label>${lang === 'fa' ? 'نوع تقویم' : 'Calendar Type'}</label>
+                        <select id="modalCdCalType">
+                            <option value="jalali" ${cd && cd.calendarType === 'jalali' ? 'selected' : ''}>${this.t('jalali')}</option>
+                            <option value="gregorian" ${cd && cd.calendarType === 'gregorian' ? 'selected' : ''}>Gregorian</option>
+                            <option value="hijri" ${cd && cd.calendarType === 'hijri' ? 'selected' : ''}>${this.t('hijri')}</option>
+                        </select>
+                    </div>
+                    <div class="convert-row">
+                        <div class="input-group">
+                            <label>${this.t('year')}</label>
+                            <input type="number" id="modalCdYear" value="${cd ? cd.year : ''}" placeholder="1403">
+                        </div>
+                        <div class="input-group">
+                            <label>${this.t('month')}</label>
+                            <input type="number" id="modalCdMonth" value="${cd ? cd.month : ''}" min="1" max="12">
+                        </div>
+                        <div class="input-group">
+                            <label>${this.t('day')}</label>
+                            <input type="number" id="modalCdDay" value="${cd ? cd.day : ''}" min="1" max="31">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn secondary" onclick="App.closeModal()">${this.t('cancel')}</button>
+                    <button class="modal-btn primary" onclick="App.saveCountdown(${editIdx !== undefined ? editIdx : -1})">${this.t('save')}</button>
+                </div>
+            `;
+
+            this.showModal(html);
+        },
+
+        saveCountdown(editIdx) {
+            const name = document.getElementById('modalCdName').value.trim();
+            const calendarType = document.getElementById('modalCdCalType').value;
+            const year = parseInt(document.getElementById('modalCdYear').value);
+            const month = parseInt(document.getElementById('modalCdMonth').value);
+            const day = parseInt(document.getElementById('modalCdDay').value);
+
+            if (!name || !year || !month || !day) {
+                this.showToast(this.t('fillAll'));
+                return;
+            }
+
+            const cd = { name, calendarType, year, month, day };
+
+            if (editIdx >= 0) {
+                this.state.countdowns[editIdx] = cd;
+            } else {
+                this.state.countdowns.push(cd);
+            }
+
+            this.saveSettings();
+            this.closeModal();
+            this.renderEvents();
+            this.renderHomeCountdown();
+            this.showToast(this.t('saved'));
+        },
+
+        editCountdown(idx) {
+            this.showCountdownModal(idx);
+        },
+
+        deleteCountdown(idx) {
+            this.state.countdowns.splice(idx, 1);
+            this.saveSettings();
+            this.renderEvents();
+            this.renderHomeCountdown();
+            this.showToast(this.t('deleted'));
+        },
+
+        showSavedDateModal() {
+            const lang = this.state.lang;
+
+            const html = `
+                <div class="modal-header">
+                    <div class="modal-title">${this.t('addSavedDate')}</div>
+                    <button class="modal-close" onclick="App.closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>${this.t('eventName')}</label>
+                        <input type="text" id="modalSdName" placeholder="${lang === 'fa' ? 'نام تاریخ' : 'Date name'}">
+                    </div>
+                    <div class="input-group">
+                        <label>${lang === 'fa' ? 'نوع تقویم' : 'Calendar Type'}</label>
+                        <select id="modalSdCalType">
+                            <option value="jalali">${this.t('jalali')}</option>
+                            <option value="gregorian">Gregorian</option>
+                            <option value="hijri">${this.t('hijri')}</option>
+                        </select>
+                    </div>
+                    <div class="convert-row">
+                        <div class="input-group">
+                            <label>${this.t('year')}</label>
+                            <input type="number" id="modalSdYear" placeholder="1403">
+                        </div>
+                        <div class="input-group">
+                            <label>${this.t('month')}</label>
+                            <input type="number" id="modalSdMonth" min="1" max="12">
+                        </div>
+                        <div class="input-group">
+                            <label>${this.t('day')}</label>
+                            <input type="number" id="modalSdDay" min="1" max="31">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>${this.t('eventNotes')}</label>
+                        <input type="text" id="modalSdNotes" placeholder="${lang === 'fa' ? 'یادداشت (اختیاری)' : 'Notes (optional)'}">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn secondary" onclick="App.closeModal()">${this.t('cancel')}</button>
+                    <button class="modal-btn primary" onclick="App.saveSavedDate()">${this.t('save')}</button>
+                </div>
+            `;
+
+            this.showModal(html);
+        },
+
+        saveSavedDate() {
+            const name = document.getElementById('modalSdName').value.trim();
+            const calendarType = document.getElementById('modalSdCalType').value;
+            const year = parseInt(document.getElementById('modalSdYear').value);
+            const month = parseInt(document.getElementById('modalSdMonth').value);
+            const day = parseInt(document.getElementById('modalSdDay').value);
+            const notes = document.getElementById('modalSdNotes').value.trim();
+
+            if (!name || !year || !month || !day) {
+                this.showToast(this.t('fillAll'));
+                return;
+            }
+
+            this.state.savedDates.push({ name, calendarType, year, month, day, notes });
+            this.saveSettings();
+            this.closeModal();
+            this.renderSavedDates();
+            this.showToast(this.t('saved'));
+        },
+
+        deleteSavedDate(idx) {
+            this.state.savedDates.splice(idx, 1);
+            this.saveSettings();
+            this.renderSavedDates();
+            this.showToast(this.t('deleted'));
+        },
+
+        // ===== HELPERS =====
+        isJalaliHoliday(month, day) {
+            return HolidaysData.iranian.some(h => h.month === month && h.day === day);
+        },
+
+        isGregorianHoliday(month, day) {
+            return HolidaysData.international.some(h => h.month === month && h.day === day);
+        },
+
+        hasEventOnDate(type, year, month, day) {
+            return this.state.countdowns.some(cd =>
+                cd.calendarType === type && cd.year === year && cd.month === month && cd.day === day
+            ) || this.state.savedDates.some(sd =>
+                sd.calendarType === type && sd.year === year && sd.month === month && sd.day === day
+            );
+        },
+
+        showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        },
+    };
+
+
+    // ===== INITIALIZE =====
+    document.addEventListener('DOMContentLoaded', () => {
+        App.init();
+    });
+
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (App.state.theme === 'auto') App.applyTheme();
+    });
+
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+        // Minimal inline SW for offline support
+        const swCode = `
+            const CACHE = 'armcalc-v1';
+            self.addEventListener('install', e => { self.skipWaiting(); });
+            self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+            self.addEventListener('fetch', e => {
+                e.respondWith(
+                    caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+                        if (e.request.method === 'GET' && res.ok) {
+                            const clone = res.clone();
+                            caches.open(CACHE).then(c => c.put(e.request, clone));
+                        }
+                        return res;
+                    }).catch(() => caches.match(e.request)))
+                );
+            });
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+    </script>
+</body>
+</html>
